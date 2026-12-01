@@ -15,18 +15,40 @@ st.markdown(
     """
     <style>
     .stApp {
-        background:
-            linear-gradient(rgba(15, 23, 42, 0.035) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
-            #edf1f4;
-        background-size: 32px 32px;
+        position: relative;
+        isolation: isolate;
+        background: linear-gradient(135deg, #180a0f 0%, #111111 52%, #303030 100%);
+    }
+    .stApp > :not(#constellation-canvas) {
+        position: relative;
+        z-index: 1;
+    }
+    [data-testid="stHeader"] {
+        background: rgba(17, 17, 17, 0.82);
+    }
+    [data-testid="stAppViewContainer"] {
+        color: #f3f4f6;
+    }
+    [data-testid="stAppViewContainer"] h1,
+    [data-testid="stAppViewContainer"] h2,
+    [data-testid="stAppViewContainer"] h3,
+    [data-testid="stAppViewContainer"] h4,
+    [data-testid="stAppViewContainer"] p,
+    [data-testid="stAppViewContainer"] b,
+    [data-testid="stAppViewContainer"] strong,
+    [data-testid="stAppViewContainer"] label,
+    [data-testid="stAppViewContainer"] .stMarkdown {
+        color: #f3f4f6;
+    }
+    [data-testid="stAppViewContainer"] hr {
+        border-color: #713343;
     }
     .profile-card {
-        background: linear-gradient(145deg, #172033, #2a374b);
-        border: 1px solid #334155;
+        background: linear-gradient(145deg, #24171a, #4a1723);
+        border: 1px solid #713343;
         border-radius: 18px;
         padding: 2rem;
-        box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
     }
     .profile-photo {
         display: block;
@@ -35,9 +57,9 @@ st.markdown(
         margin: 0 auto 1rem;
         object-fit: cover;
         border-radius: 50%;
-        border: 8px solid #64748b;
-        outline: 3px solid #f97316;
-        box-shadow: 0 12px 28px rgba(2, 6, 23, 0.35);
+        border: 8px solid #686868;
+        outline: 3px solid #87364a;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
     }
     .name {
         text-align: center;
@@ -48,30 +70,47 @@ st.markdown(
     }
     .tagline {
         text-align: center;
-        color: #cbd5e1;
+        color: #d1d5db;
         margin-bottom: 1.25rem;
         text-transform: uppercase;
         letter-spacing: 0.08em;
     }
     .info-card {
         height: 100%;
-        background: white;
-        border: 1px solid #e2e8f0;
-        border-top: 4px solid #f97316;
+        background: linear-gradient(145deg, #202020, #303030);
+        color: #f3f4f6;
+        border: 1px solid #555;
+        border-top: 4px solid #87364a;
         border-radius: 16px;
         padding: 1.25rem;
-        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
     }
     .metric-value {
-        color: #ea580c;
+        color: #d18a9a;
         font-size: 1.55rem;
         font-weight: 800;
     }
     [data-testid="stSidebar"] {
-        background: #f8fafc;
+        background: linear-gradient(180deg, #111111 0%, #282828 100%);
+        border-right: 1px solid #713343;
+    }
+    [data-testid="stSidebar"] * {
+        color: #f3f4f6;
+    }
+    [data-testid="stSidebar"] input,
+    [data-testid="stSidebar"] textarea,
+    [data-baseweb="input"] input,
+    [data-baseweb="textarea"] textarea {
+        color: #111111 !important;
+        background: #d1d5db !important;
+        border-color: #87364a !important;
+    }
+    [data-testid="stSidebar"] input::placeholder,
+    [data-testid="stSidebar"] textarea::placeholder {
+        color: #4b5563;
     }
     .section-label {
-        color: #475569;
+        color: #cbd5e1;
         font-size: 0.78rem;
         font-weight: 800;
         letter-spacing: 0.12em;
@@ -86,14 +125,14 @@ st.markdown(
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 8px;
-        border: 2px solid #64748b;
+        border: 2px solid #686868;
         border-radius: 10px;
         background:
-            linear-gradient(rgba(71, 85, 105, 0.07) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(71, 85, 105, 0.07) 1px, transparent 1px),
-            #f8fafc;
+            linear-gradient(rgba(128, 128, 128, 0.08) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(128, 128, 128, 0.08) 1px, transparent 1px),
+            #232323;
         background-size: 16px 16px;
-        box-shadow: inset 0 0 0 5px #e2e8f0, 0 12px 28px rgba(15, 23, 42, 0.08);
+        box-shadow: inset 0 0 0 5px #3a3a3a, 0 12px 28px rgba(0, 0, 0, 0.38);
     }
     .quote-wheel::before {
         content: "REFLECTION MODULE // 10 PARAMETERS";
@@ -104,14 +143,14 @@ st.markdown(
         height: 28px;
         display: flex;
         align-items: center;
-        background: #1e293b;
+        background: #101010;
         color: #f8fafc;
         font-family: monospace;
         font-size: 0.72rem;
         font-weight: 900;
         letter-spacing: 0.1em;
         padding: 0 12px;
-        border-left: 8px solid #f97316;
+        border-left: 8px solid #87364a;
     }
     .quote-node {
         position: relative;
@@ -167,7 +206,7 @@ st.markdown(
         visibility: hidden;
         pointer-events: auto;
         transition: 180ms ease;
-        box-shadow: inset 0 0 0 2px #f97316;
+        box-shadow: inset 0 0 0 2px #87364a;
     }
     .quote-node:hover .quote-popover,
     .quote-node:focus-within .quote-popover {
@@ -175,16 +214,23 @@ st.markdown(
         visibility: visible;
         transform: translateX(-50%) translateY(0);
     }
-    .q1 { background: #ef4444; }
-    .q2 { background: #f97316; }
-    .q3 { background: #eab308; }
-    .q4 { background: #22c55e; }
-    .q5 { background: #14b8a6; }
-    .q6 { background: #06b6d4; }
-    .q7 { background: #3b82f6; }
-    .q8 { background: #6366f1; }
-    .q9 { background: #a855f7; }
-    .q10 { background: #ec4899; }
+    .q1, .q6 { background: #5b1f2c; }
+    .q2, .q7 { background: #7a2434; }
+    .q3, .q8 { background: #111111; }
+    .q4, .q9 { background: #4b4b4b; }
+    .q5, .q10 { background: #292929; }
+    [data-testid="stContainer"] {
+        background: #202020;
+        border: 1px solid #5b1f2c;
+        border-radius: 16px;
+    }
+    .stButton button,
+    .stLinkButton a,
+    .stFormSubmitButton button {
+        background: #7a2434;
+        color: #ffffff;
+        border: 1px solid #a45a69;
+    }
     @media (max-width: 700px) {
         .quote-wheel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .quote-wheel::before { font-size: 0.62rem; }
@@ -194,6 +240,114 @@ st.markdown(
     </style>
     """,
     unsafe_allow_html=True,
+)
+
+st.html(
+    """
+    <script>
+    (() => {
+        const app = document.querySelector(".stApp");
+        if (!app) return;
+
+        document.getElementById("constellation-canvas")?.remove();
+        const canvas = document.createElement("canvas");
+        canvas.id = "constellation-canvas";
+        canvas.setAttribute("aria-hidden", "true");
+        canvas.style.cssText =
+            "position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none";
+        app.appendChild(canvas);
+
+        const context = canvas.getContext("2d");
+        const pointer = { x: -1000, y: -1000, active: false };
+        let stars = [];
+        let width = 0;
+        let height = 0;
+
+        function resize() {
+            const ratio = Math.min(window.devicePixelRatio || 1, 2);
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width * ratio;
+            canvas.height = height * ratio;
+            context.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+            const count = Math.min(120, Math.max(50, Math.round(width * height / 14000)));
+            stars = Array.from({ length: count }, () => {
+                const x = Math.random() * width;
+                const y = Math.random() * height;
+                return { x, y, homeX: x, homeY: y, vx: 0, vy: 0 };
+            });
+        }
+
+        function draw() {
+            context.clearRect(0, 0, width, height);
+            for (const star of stars) {
+                const dx = pointer.x - star.x;
+                const dy = pointer.y - star.y;
+                const distance = Math.hypot(dx, dy);
+                const followRadius = 280;
+                const followingCursor =
+                    pointer.active && distance < followRadius && distance > 0;
+
+                if (followingCursor) {
+                    const pull = (1 - distance / followRadius) * 0.018;
+                    star.vx += dx * pull;
+                    star.vy += dy * pull;
+                }
+
+                const returnStrength = followingCursor ? 0.0003 : 0.002;
+                star.vx += (star.homeX - star.x) * returnStrength;
+                star.vy += (star.homeY - star.y) * returnStrength;
+                star.vx *= 0.88;
+                star.vy *= 0.88;
+                star.x += star.vx;
+                star.y += star.vy;
+            }
+
+            for (let i = 0; i < stars.length; i += 1) {
+                for (let j = i + 1; j < stars.length; j += 1) {
+                    const distance = Math.hypot(
+                        stars[i].x - stars[j].x,
+                        stars[i].y - stars[j].y
+                    );
+                    if (distance < 125) {
+                        context.beginPath();
+                        context.moveTo(stars[i].x, stars[i].y);
+                        context.lineTo(stars[j].x, stars[j].y);
+                        context.strokeStyle = `rgba(190, 145, 157, ${
+                            (1 - distance / 125) * 0.28
+                        })`;
+                        context.lineWidth = 1;
+                        context.stroke();
+                    }
+                }
+            }
+
+            for (const star of stars) {
+                context.beginPath();
+                context.arc(star.x, star.y, 1.5, 0, Math.PI * 2);
+                context.fillStyle = "rgba(224, 218, 220, 0.78)";
+                context.fill();
+            }
+
+            window.requestAnimationFrame(draw);
+        }
+
+        window.addEventListener("pointermove", (event) => {
+            pointer.x = event.clientX;
+            pointer.y = event.clientY;
+            pointer.active = true;
+        });
+        window.addEventListener("pointerout", (event) => {
+            if (!event.relatedTarget) pointer.active = false;
+        });
+        window.addEventListener("resize", resize);
+        resize();
+        draw();
+    })();
+    </script>
+    """,
+    unsafe_allow_javascript=True,
 )
 
 with st.sidebar:
