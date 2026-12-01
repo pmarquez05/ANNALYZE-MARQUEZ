@@ -275,13 +275,31 @@ st.html(
             stars = Array.from({ length: count }, () => {
                 const x = Math.random() * width;
                 const y = Math.random() * height;
-                return { x, y, homeX: x, homeY: y, vx: 0, vy: 0 };
+                return {
+                    x,
+                    y,
+                    targetX: Math.random() * width,
+                    targetY: Math.random() * height,
+                    nextWander: performance.now() + Math.random() * 5000,
+                    vx: 0,
+                    vy: 0,
+                };
             });
         }
 
         function draw() {
+            const now = performance.now();
             context.clearRect(0, 0, width, height);
             for (const star of stars) {
+                if (now >= star.nextWander) {
+                    star.targetX = Math.random() * width;
+                    star.targetY = Math.random() * height;
+                    star.nextWander = now + 5000 + Math.random() * 5000;
+                }
+
+                star.vx += (star.targetX - star.x) * 0.00008;
+                star.vy += (star.targetY - star.y) * 0.00008;
+
                 const dx = pointer.x - star.x;
                 const dy = pointer.y - star.y;
                 const distance = Math.hypot(dx, dy);
@@ -290,16 +308,18 @@ st.html(
                     pointer.active && distance < followRadius && distance > 0;
 
                 if (followingCursor) {
-                    const pull = (1 - distance / followRadius) * 0.018;
+                    const pull = (1 - distance / followRadius) * 0.006;
                     star.vx += dx * pull;
                     star.vy += dy * pull;
                 }
 
-                const returnStrength = followingCursor ? 0.0003 : 0.002;
-                star.vx += (star.homeX - star.x) * returnStrength;
-                star.vy += (star.homeY - star.y) * returnStrength;
-                star.vx *= 0.88;
-                star.vy *= 0.88;
+                star.vx *= 0.96;
+                star.vy *= 0.96;
+                const speed = Math.hypot(star.vx, star.vy);
+                if (speed > 1) {
+                    star.vx /= speed;
+                    star.vy /= speed;
+                }
                 star.x += star.vx;
                 star.y += star.vy;
             }
